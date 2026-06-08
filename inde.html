@@ -1,0 +1,1004 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Addina – Features Strip</title>
+  <link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"/>
+  <link rel="stylesheet" href="style.css"/>
+
+</head>
+<body>
+
+
+<header class="navbar" id="navbar">
+  <div class="wrap">
+
+    <!-- Logo -->
+    <a class="logo" href="#" aria-label="Addina Home">
+      <svg viewBox="0 0 38 38" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="19" cy="19" r="19" fill="#a07840"/>
+        <circle cx="19" cy="14.5" r="7.2" fill="#ffffff" opacity=".96"/>
+        <ellipse cx="19" cy="8.4" rx="5.2" ry="3.1" fill="#a07840"/>
+        <ellipse cx="13.8" cy="10.2" rx="2.8" ry="2.2" fill="#a07840"/>
+        <ellipse cx="24.2" cy="10.2" rx="2.8" ry="2.2" fill="#a07840"/>
+        <path d="M5.5 33.5 Q19 22 32.5 33.5" stroke="white" stroke-width="2" fill="rgba(255,255,255,0.2)"/>
+      </svg>
+      <span class="logo-word">ADDINA</span>
+    </a>
+
+    <!-- Desktop links -->
+    <ul class="nav-list" role="menubar">
+      <li class="nav-item" id="ni-home">
+        <button class="nav-link" aria-haspopup="true" aria-expanded="false" onclick="toggleDrop('ni-home')">
+          Home <span class="chev"></span>
+        </button>
+        <div class="dropdown" role="menu">
+          <a class="drop-a" href="#" role="menuitem">Pharmacy Store</a>
+          <a class="drop-a" href="#" role="menuitem">Furniture Store</a>
+          <a class="drop-a" href="#" role="menuitem">Grocery Store</a>
+        </div>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link" href="#" role="menuitem">About</a>
+      </li>
+      <li class="nav-item" id="ni-shop">
+        <button class="nav-link" aria-haspopup="true" aria-expanded="false" onclick="toggleDrop('ni-shop')">
+          Shop <span class="chev"></span>
+        </button>
+        <div class="dropdown" role="menu">
+          <a class="drop-a" href="#" role="menuitem">Product</a>
+          <a class="drop-a" href="#" role="menuitem">Product Details</a>
+          <a class="drop-a" href="#" role="menuitem">Wishlist</a>
+          <a class="drop-a" href="#" role="menuitem">Cart</a>
+          <a class="drop-a" href="#" role="menuitem">Checkout</a>
+        </div>
+      </li>
+      <li class="nav-item" id="ni-pages">
+        <button class="nav-link" aria-haspopup="true" aria-expanded="false" onclick="toggleDrop('ni-pages')">
+          Pages <span class="chev"></span>
+        </button>
+        <div class="dropdown" role="menu">
+          <a class="drop-a" href="#" role="menuitem">About Us</a>
+          <a class="drop-a" href="#" role="menuitem">Find a Store</a>
+          <a class="drop-a" href="#" role="menuitem">Portfolio</a>
+          <a class="drop-a" href="#" role="menuitem">Portfolio Details</a>
+          <a class="drop-a" href="#" role="menuitem">Faq</a>
+          <a class="drop-a" href="#" role="menuitem">Coming Soon</a>
+          <a class="drop-a" href="#" role="menuitem">404</a>
+        </div>
+      </li>
+      <li class="nav-item" id="ni-blog">
+        <button class="nav-link is-active" aria-haspopup="true" aria-expanded="false" onclick="toggleDrop('ni-blog')">
+          Blog <span class="chev"></span>
+        </button>
+        <div class="dropdown" role="menu">
+          <a class="drop-a" href="#" role="menuitem">Blog Default</a>
+          <a class="drop-a" href="#" role="menuitem">Blog Grid</a>
+          <a class="drop-a" href="#" role="menuitem">Blog Details</a>
+        </div>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link" href="#" role="menuitem">Contact</a>
+      </li>
+    </ul>
+
+    <!-- Icons -->
+    <div class="actions">
+      <button class="ibtn" aria-label="Wishlist – 3 items">
+        <svg viewBox="0 0 24 24">
+          <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+        </svg>
+        <span class="badge">3</span>
+      </button>
+      <button class="ibtn" aria-label="Cart – 12 items">
+        <svg viewBox="0 0 24 24">
+          <circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/>
+          <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/>
+        </svg>
+        <span class="badge">12</span>
+      </button>
+      <button class="hbg" id="hbg" aria-label="Toggle menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+
+  </div>
+
+  <!-- Mobile drawer -->
+  <nav class="mob-nav" id="mobNav" aria-label="Mobile navigation">
+    <div>
+      <div class="ml" onclick="toggleMSub('ms-home',this)">Home <span class="chev"></span></div>
+      <div class="msub is-open" id="ms-home">
+        <a href="#">Pharmacy Store</a>
+        <a href="#">Furniture Store</a>
+        <a href="#">Grocery Store</a>
+      </div>
+    </div>
+    <a class="ml" href="#">About</a>
+    <div>
+      <div class="ml" onclick="toggleMSub('ms-shop',this)">Shop <span class="chev"></span></div>
+      <div class="msub" id="ms-shop">
+        <a href="#">Product</a>
+        <a href="#">Product Details</a>
+        <a href="#">Wishlist</a>
+        <a href="#">Cart</a>
+        <a href="#">Checkout</a>
+      </div>
+    </div>
+    <div>
+      <div class="ml" onclick="toggleMSub('ms-pages',this)">Pages <span class="chev"></span></div>
+      <div class="msub" id="ms-pages">
+        <a href="#">About Us</a>
+        <a href="#">Find a Store</a>
+        <a href="#">Portfolio</a>
+        <a href="#">Portfolio Details</a>
+        <a href="#">Faq</a>
+        <a href="#">Coming Soon</a>
+        <a href="#">404</a>
+      </div>
+    </div>
+    <div>
+      <div class="ml" onclick="toggleMSub('ms-blog',this)">Blog <span class="chev"></span></div>
+      <div class="msub" id="ms-blog">
+        <a href="#">Blog Default</a>
+        <a href="#">Blog Grid</a>
+        <a href="#">Blog Details</a>
+      </div>
+    </div>
+    <a class="ml" href="#">Contact</a>
+  </nav>
+</header>
+
+<!-- ════════ HERO SECTION CONTAINER ════════ -->
+<div id="hero-container"></div>
+
+<!-- ════════ FEATURES STRIP ════════ -->
+<section class="features-strip" style="background: #fff; padding: 50px 0; border-bottom: 1px solid #f4f0e8;">
+  <div class="container">
+    <div class="row g-4 text-center text-md-start">
+      
+      <div class="col-lg-3 col-md-6 d-flex align-items-center justify-content-center justify-content-md-start" style="gap: 15px;">
+        <div style="color: #a07840;">
+          <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="3" width="15" height="13"></rect><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"></polygon><circle cx="5.5" cy="18.5" r="2.5"></circle><circle cx="18.5" cy="18.5" r="2.5"></circle></svg>
+        </div>
+        <div>
+          <h4 style="font-size: 15px; font-weight: 700; color: #1a1a1a; margin: 0 0 4px;">Free Delivery</h4>
+          <p style="font-size: 13px; color: #666; margin: 0;">Free shipping on all order</p>
+        </div>
+      </div>
+      
+      <div class="col-lg-3 col-md-6 d-flex align-items-center justify-content-center justify-content-md-start" style="gap: 15px;">
+        <div style="color: #a07840;">
+          <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="4" width="22" height="16" rx="2" ry="2"></rect><line x1="1" y1="10" x2="23" y2="10"></line></svg>
+        </div>
+        <div>
+          <h4 style="font-size: 15px; font-weight: 700; color: #1a1a1a; margin: 0 0 4px;">Money Return</h4>
+          <p style="font-size: 13px; color: #666; margin: 0;">Back guarantee under 7 day</p>
+        </div>
+      </div>
+      
+      <div class="col-lg-3 col-md-6 d-flex align-items-center justify-content-center justify-content-md-start" style="gap: 15px;">
+        <div style="color: #a07840;">
+          <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+        </div>
+        <div>
+          <h4 style="font-size: 15px; font-weight: 700; color: #1a1a1a; margin: 0 0 4px;">Online Support 24/7</h4>
+          <p style="font-size: 13px; color: #666; margin: 0;">Support online 24 hours a day</p>
+        </div>
+      </div>
+      
+      <div class="col-lg-3 col-md-6 d-flex align-items-center justify-content-center justify-content-md-start" style="gap: 15px;">
+        <div style="color: #a07840;">
+          <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+        </div>
+        <div>
+          <h4 style="font-size: 15px; font-weight: 700; color: #1a1a1a; margin: 0 0 4px;">Reliable</h4>
+          <p style="font-size: 13px; color: #666; margin: 0;">Trusted by 1000+ brands</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="promo-section">
+  <div class="container">
+    <div class="row g-4">
+
+      <!-- Card 1 -->
+      <div class="col-md-6">
+        <div class="promo-card">
+          <div>
+            <p class="offer-label">Get 30% Off</p>
+            <h2 class="card-title">Wicker Hanging<br>Chairs</h2>
+            <a href="#" class="btn-buy">Buy Now &nbsp;›</a>
+          </div>
+          <img class="card-img"
+            src="img/img1.png"
+            alt="Wicker Hanging Chair"/>
+        </div>
+      </div>
+
+      <!-- Card 2 -->
+      <div class="col-md-6">
+        <div class="promo-card">
+          <div>
+            <p class="offer-label">Get 15% Off</p>
+            <h2 class="card-title">Brasslegged<br>Armchair</h2>
+            <a href="#" class="btn-buy">Buy Now</a>
+          </div>
+          <img class="card-img"
+            src="img/chair3.png"
+            alt="Brasslegged Armchair"/>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="fp-section">
+  <div class="container">
+
+    <!-- Heading -->
+    <div class="text-center mb-4">
+      <span class="fp-badge">Top Sale</span>
+      <h2 class="fp-heading">Featured Product</h2>
+    </div>
+
+    <!-- Slider -->
+    <div class="slider-wrap px-3">
+      <button class="arrow-btn arrow-prev" onclick="slide(-1)">&#8249;</button>
+      <div class="fp-track-outer">
+        <div class="fp-track" id="fpTrack">
+
+          <!-- Card 1 -->
+          <div class="fp-card">
+            <span class="off-badge">10% Off</span>
+            <div class="fp-img-wrap">
+              <img src="img/product3.png" alt="Leather Chair"/>
+            </div>
+            <div class="fp-info">
+              <p class="fp-name">Leather Chair</p>
+              <div class="stars">★★★★★</div>
+              <p class="fp-price">USD 200.00</p>
+            </div>
+          </div>
+
+          <!-- Card 2 -->
+          <div class="fp-card">
+            <div class="fp-img-wrap">
+              <img src="img/chair3.png" alt="Chair Pillow"/>
+            </div>
+            <div class="fp-info">
+              <p class="fp-name">Chair Pillow</p>
+              <div class="stars">★★★★★</div>
+              <p class="fp-price">USD 49.00</p>
+            </div>
+          </div>
+
+          <!-- Card 3 -->
+          <div class="fp-card">
+            <span class="off-badge">10% Off</span>
+            <div class="fp-img-wrap">
+              <img src="img/product1.png" alt="Alexander Roll Arm Sofa"/>
+            </div>
+            <div class="fp-info">
+              <p class="fp-name">Alexander Roll Arm Sofa</p>
+              <div class="stars">★★★★★</div>
+              <p class="fp-price">USD 150.00</p>
+            </div>
+          </div>
+
+          <!-- Card 4 -->
+          <div class="fp-card">
+            <div class="fp-img-wrap">
+              <img src="img/product4.png" alt="Brasslegged Armchair"/>
+            </div>
+            <div class="fp-info">
+              <p class="fp-name">Brasslegged Armchair</p>
+              <div class="stars">★★★★★</div>
+              <p class="fp-price">USD 150.00</p>
+            </div>
+          </div>
+
+         
+
+        </div>
+      </div>
+      <button class="arrow-btn arrow-next" onclick="slide(1)">&#8250;</button>
+    </div>
+
+  </div>
+</section>
+
+
+<section class="hd-section">
+  <div class="container">
+    <div class="hd-wrap">
+
+      <!-- LEFT PANEL -->
+      <div class="hd-left">
+        <div class="hd-inner-border"></div>
+        <p class="hd-label">Hot Deal Furniture</p>
+        <h2 class="hd-title">Live Furniture<br>Your Love</h2>
+        <a href="#" class="btn-buy">Buy Now &nbsp;›</a>
+      </div>
+
+      <!-- RIGHT PANEL -->
+      <div class="hd-right">
+        <img src="img/bg-image.png" alt="Living Room"/>
+
+        <!-- Hotspot Dots -->
+        <div class="dot dot1" onclick="toggleTip(1)"></div>
+        <div class="dot dot2" onclick="toggleTip(2)"></div>
+        <div class="dot dot3" onclick="toggleTip(3)"></div>
+
+        <!-- Tooltips -->
+        <div class="tooltip-box" id="tip1">
+          <p class="tt-name">Dining Table</p>
+          <div class="tt-stars">★★★☆☆</div>
+          <p class="tt-price">USD 190.00</p>
+        </div>
+        <div class="tooltip-box" id="tip2" style="display:none; top:55%; left:45%;">
+          <p class="tt-name">Coffee Table</p>
+          <div class="tt-stars">★★★★☆</div>
+          <p class="tt-price">USD 240.00</p>
+        </div>
+        <div class="tooltip-box" id="tip3" style="display:none; top:28%; right:8%; left:auto;">
+          <p class="tt-name">Sofa Chair</p>
+          <div class="tt-stars">★★★★★</div>
+          <p class="tt-price">USD 320.00</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="tc-section">
+  <div class="container">
+
+    <!-- Header -->
+    <div class="d-flex align-items-end justify-content-between flex-wrap gap-3 mb-4">
+      <div>
+        <span class="tc-badge">This Month</span>
+        <h2 class="tc-title">Trendy Collection</h2>
+      </div>
+      <div class="tc-tabs">
+        <span class="tc-tab active" onclick="setTab(this)">All Collection <span class="count">8</span></span>
+        <span class="tc-tab" onclick="setTab(this)">New In</span>
+        <span class="tc-tab" onclick="setTab(this)">Top Rated</span>
+        <span class="tc-tab" onclick="setTab(this)">Tensing Items</span>
+      </div>
+    </div>
+
+    <!-- Product Grid -->
+    <div class="row g-4">
+
+      <!-- Card 1 -->
+      <div class="col-lg-3 col-sm-6">
+        <div class="tc-card">
+          <div class="tc-img-wrap">
+            <span class="off-tag">10% Off</span>
+            <img src="img/product1.png" alt="Stylish Grey Chair"/>
+            <div class="tc-actions">
+              <button class="act-btn" title="Add to Cart">🛒</button>
+              <button class="act-btn" title="Quick View">👁</button>
+              <button class="act-btn" title="Wishlist">♡</button>
+            </div>
+          </div>
+          <p class="tc-name">Stylish Grey Chair</p>
+          <div class="tc-stars">★★★★★</div>
+          <p class="tc-price">USD 150.00</p>
+        </div>
+      </div>
+
+      <!-- Card 2 -->
+      <div class="col-lg-3 col-sm-6">
+        <div class="tc-card">
+          <div class="tc-img-wrap">
+            <img src="img/product2.png" alt="Chair Pillow"/>
+            <div class="tc-actions">
+              <button class="act-btn" title="Add to Cart">🛒</button>
+              <button class="act-btn" title="Quick View">👁</button>
+              <button class="act-btn" title="Wishlist">♡</button>
+            </div>
+          </div>
+          <p class="tc-name">Chair Pillow</p>
+          <div class="tc-stars">★★★★★</div>
+          <p class="tc-price">USD 190.00</p>
+        </div>
+      </div>
+
+      <!-- Card 3 -->
+      <div class="col-lg-3 col-sm-6">
+        <div class="tc-card">
+          <div class="tc-img-wrap">
+            <span class="off-tag">15% Off</span>
+            <img src="img/product3.png" alt="Seater Gray Sofa"/>
+            <div class="tc-actions">
+              <button class="act-btn" title="Add to Cart">🛒</button>
+              <button class="act-btn" title="Quick View">👁</button>
+              <button class="act-btn" title="Wishlist">♡</button>
+            </div>
+          </div>
+          <p class="tc-name">Seater Gray Sofa</p>
+          <div class="tc-stars">★★★★★</div>
+          <p class="tc-price">USD 300.00</p>
+        </div>
+      </div>
+
+      <!-- Card 4 -->
+      <div class="col-lg-3 col-sm-6">
+        <div class="tc-card">
+          <div class="tc-img-wrap">
+            <img src="img/product4.png" alt="Wooden Chair"/>
+            <div class="tc-actions">
+              <button class="act-btn" title="Add to Cart">🛒</button>
+              <button class="act-btn" title="Quick View">👁</button>
+              <button class="act-btn" title="Wishlist">♡</button>
+            </div>
+          </div>
+          <p class="tc-name">Wooden Chair</p>
+          <div class="tc-stars">★★★★★</div>
+          <p class="tc-price">USD 129.00</p>
+        </div>
+      </div>
+
+    </div>
+    <div class="row g-4">
+
+      <!-- Card 1 -->
+      <div class="col-lg-3 col-sm-6">
+        <div class="tc-card">
+          <div class="tc-img-wrap">
+            <span class="off-tag">10% Off</span>
+            <img src="img/product5.png" alt="Stylish Grey Chair"/>
+            <div class="tc-actions">
+              <button class="act-btn" title="Add to Cart">🛒</button>
+              <button class="act-btn" title="Quick View">👁</button>
+              <button class="act-btn" title="Wishlist">♡</button>
+            </div>
+          </div>
+          <p class="tc-name">Alexander sofa</p>
+          <div class="tc-stars">★★★★★</div>
+          <p class="tc-price">USD 150.00</p>
+        </div>
+      </div>
+
+      <!-- Card 2 -->
+      <div class="col-lg-3 col-sm-6">
+        <div class="tc-card">
+          <div class="tc-img-wrap">
+            <img src="img/product6.png" alt="Chair Pillow"/>
+            <div class="tc-actions">
+              <button class="act-btn" title="Add to Cart">🛒</button>
+              <button class="act-btn" title="Quick View">👁</button>
+              <button class="act-btn" title="Wishlist">♡</button>
+            </div>
+          </div>
+          <p class="tc-name">stylish grey chair</p>
+          <div class="tc-stars">★★★★★</div>
+          <p class="tc-price">USD 150.00</p>
+        </div>
+      </div>
+
+      <!-- Card 3 -->
+      <div class="col-lg-3 col-sm-6">
+        <div class="tc-card">
+          <div class="tc-img-wrap">
+            <span class="off-tag">15% Off</span>
+            <img src="img/product7.png" alt="Seater Gray Sofa"/>
+            <div class="tc-actions">
+              <button class="act-btn" title="Add to Cart">🛒</button>
+              <button class="act-btn" title="Quick View">👁</button>
+              <button class="act-btn" title="Wishlist">♡</button>
+            </div>
+          </div>
+          <p class="tc-name">chair nobody armchair</p>
+          <div class="tc-stars">★★★★★</div>
+          <p class="tc-price">USD 80.00</p>
+        </div>
+      </div>
+
+      <!-- Card 4 -->
+      <div class="col-lg-3 col-sm-6">
+        <div class="tc-card">
+          <div class="tc-img-wrap">
+            <img src="img/product8.png" alt="Wooden Chair"/>
+            <div class="tc-actions">
+              <button class="act-btn" title="Add to Cart">🛒</button>
+              <button class="act-btn" title="Quick View">👁</button>
+              <button class="act-btn" title="Wishlist">♡</button>
+            </div>
+          </div>
+          <p class="tc-name">realistic sofa</p>
+          <div class="tc-stars">★★★★★</div>
+          <p class="tc-price">USD 49.00</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+
+<section class="hot-section container-xl px-3">
+  <div class="row g-3">
+
+    <!-- Banner 1: Promo -->
+    <div class="col-12 col-md-6">
+      <div class="deal-banner banner-promo">
+        <div class="inner-border"></div>
+        <div class="content">
+          <p class="tag-label">Hot Deal Furniture</p>
+          <h2>
+            Furniture Limit Offer
+            <span>30% Off</span>
+          </h2>
+          <a href="#" class="btn-deal">
+            Buy Now <span class="arrow">›</span>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Banner 2: Countdown -->
+    <div class="col-12 col-md-6">
+      <div class="deal-banner banner-countdown">
+        <div class="inner-border"></div>
+        <div class="content">
+          <p class="tag-label">Hot Deal Furniture</p>
+          <h2>Deals OF The Week</h2>
+
+          <div class="countdown-row">
+            <div class="cd-tile">
+              <span class="num" id="cd-days">206</span>
+              <span class="lbl">Days</span>
+            </div>
+            <div class="cd-tile">
+              <span class="num" id="cd-hrs">23</span>
+              <span class="lbl">Hrs</span>
+            </div>
+            <div class="cd-tile">
+              <span class="num" id="cd-mins">32</span>
+              <span class="lbl">Mins</span>
+            </div>
+            <div class="cd-tile">
+              <span class="num" id="cd-secs">52</span>
+              <span class="lbl">Secs</span>
+            </div>
+          </div>
+
+          <a href="#" class="btn-deal">
+            Buy Now <span class="arrow">›</span>
+          </a>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+
+<section class="testimonials-section">
+  <div class="bg-img"></div>
+  <div class="bg-overlay"></div>
+
+  <div class="container">
+    <!-- Heading -->
+    <div class="text-center">
+      <span class="section-tag">Testimonials</span>
+      <h2 class="section-title">Client Feedback</h2>
+    </div>
+
+    <!-- Cards -->
+    <div class="cards-outer" id="cardsOuter">
+      <div class="cards-track" id="cardsTrack">
+
+        <!-- Card 1 -->
+        <div class="t-card">
+          <div class="card-header-row">
+            <div>
+              <div class="stars">
+                <span class="star">★</span><span class="star">★</span>
+                <span class="star">★</span><span class="star">★</span>
+                <span class="star empty">★</span>
+              </div>
+              <div class="client-name">Jerome Bell</div>
+              <div class="client-role">Web Designer</div>
+            </div>
+            <div class="quote-icon">"</div>
+          </div>
+          <div class="divider"></div>
+          <p class="review-text">Lorem ipsum dolor sit amet consectetur the adipiscing elit vestibulum viverra eget felis interdum fusce odio lacus.</p>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="t-card">
+          <div class="card-header-row">
+            <div>
+              <div class="stars">
+                <span class="star">★</span><span class="star">★</span>
+                <span class="star">★</span><span class="star">★</span>
+                <span class="star empty">★</span>
+              </div>
+              <div class="client-name">Annette Black</div>
+              <div class="client-role">Dog Trainer</div>
+            </div>
+            <div class="quote-icon">"</div>
+          </div>
+          <div class="divider"></div>
+          <p class="review-text">Lorem ipsum dolor sit amet consectetur the adipiscing elit vestibulum viverra eget felis interdum fusce odio lacus.</p>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="t-card">
+          <div class="card-header-row">
+            <div>
+              <div class="stars">
+                <span class="star">★</span><span class="star">★</span>
+                <span class="star">★</span><span class="star">★</span>
+                <span class="star empty">★</span>
+              </div>
+              <div class="client-name">Ralph Edwards</div>
+              <div class="client-role">UI/UX Designer</div>
+            </div>
+            <div class="quote-icon">"</div>
+          </div>
+          <div class="divider"></div>
+          <p class="review-text">Lorem ipsum dolor sit amet consectetur the adipiscing elit vestibulum viverra eget felis interdum fusce odio lacus.</p>
+        </div>
+
+
+      </div>
+    </div>
+
+    <!-- Nav -->
+    <div class="nav-btns">
+      <button class="nav-btn" id="prevBtn" aria-label="Previous">&#8592;</button>
+      <button class="nav-btn" id="nextBtn" aria-label="Next">&#8594;</button>
+    </div>
+  </div>
+</section>
+
+
+
+
+
+<section class="best-section container-xl px-4 ">
+
+  <!-- Header -->
+  <div>
+    <span class="week-tag">This Week</span>
+    <h2 class="section-title">Best Sellers</h2>
+  </div>
+
+  <!-- Grid: 3 cols × 2 rows -->
+  <div class="row g-3">
+
+    <!-- Card 1 -->
+    <div class="col-12 col-md-6 col-lg-4">
+      <div class="product-card">
+        <div class="product-img-wrap">
+          <img src="img/fs-01.png" alt="Stylish Grey Chair"/>
+        </div>
+        <div class="product-info">
+          <div class="product-name">Stylish Grey Chair</div>
+          <div class="product-price">USD 66.00</div>
+          <div class="stars">
+            <span class="star empty">☆</span><span class="star empty">☆</span>
+            <span class="star empty">☆</span><span class="star empty">☆</span>
+            <span class="star empty">☆</span>
+          </div>
+        </div>
+        <div class="product-actions">
+          <button class="action-btn" title="Add to Wishlist">♡</button>
+          <button class="action-btn" title="Add to Cart">⊕</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Card 2 -->
+    <div class="col-12 col-md-6 col-lg-4">
+      <div class="product-card">
+        <div class="product-img-wrap">
+          <img src="img/fs-02.png" alt="Chair Pillow"/>
+        </div>
+        <div class="product-info">
+          <div class="product-name">Chair Pillow</div>
+          <div class="product-price">USD 66.00</div>
+          <div class="stars">
+            <span class="star empty">☆</span><span class="star empty">☆</span>
+            <span class="star empty">☆</span><span class="star empty">☆</span>
+            <span class="star empty">☆</span>
+          </div>
+        </div>
+        <div class="product-actions">
+          <button class="action-btn" title="Add to Wishlist">♡</button>
+          <button class="action-btn" title="Add to Cart">⊕</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Card 3 -->
+    <div class="col-12 col-md-6 col-lg-4">
+      <div class="product-card">
+        <div class="product-img-wrap">
+          <img src="img/fs-03.png" alt="Alexander Roll Sofa"/>
+        </div>
+        <div class="product-info">
+          <div class="product-name">Alexander Roll ..</div>
+          <div class="product-price">USD 66.00</div>
+          <div class="stars">
+            <span class="star empty">☆</span><span class="star empty">☆</span>
+            <span class="star empty">☆</span><span class="star empty">☆</span>
+            <span class="star empty">☆</span>
+          </div>
+        </div>
+        <div class="product-actions">
+          <button class="action-btn" title="Add to Wishlist">♡</button>
+          <button class="action-btn" title="Add to Cart">⊕</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Card 4 -->
+    <div class="col-12 col-md-6 col-lg-4">
+      <div class="product-card">
+        <div class="product-img-wrap">
+          <img src="img/fs-04.png" alt="Wooden Chair"/>
+        </div>
+        <div class="product-info">
+          <div class="product-name">Wooden Chair</div>
+          <div class="product-price">USD 66.00</div>
+          <div class="stars">
+            <span class="star empty">☆</span><span class="star empty">☆</span>
+            <span class="star empty">☆</span><span class="star empty">☆</span>
+            <span class="star empty">☆</span>
+          </div>
+        </div>
+        <div class="product-actions">
+          <button class="action-btn" title="Add to Wishlist">♡</button>
+          <button class="action-btn" title="Add to Cart">⊕</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Card 5 -->
+    <div class="col-12 col-md-6 col-lg-4">
+      <div class="product-card">
+        <div class="product-img-wrap">
+          <img src="img/fs-05.png" alt="Chair Pillow"/>
+        </div>
+        <div class="product-info">
+          <div class="product-name">Chair Pillow</div>
+          <div class="product-price">USD 66.00</div>
+          <div class="stars">
+            <span class="star empty">☆</span><span class="star empty">☆</span>
+            <span class="star empty">☆</span><span class="star empty">☆</span>
+            <span class="star empty">☆</span>
+          </div>
+        </div>
+        <div class="product-actions">
+          <button class="action-btn" title="Add to Wishlist">♡</button>
+          <button class="action-btn" title="Add to Cart">⊕</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Card 6 -->
+    <div class="col-12 col-md-6 col-lg-4">
+      <div class="product-card">
+        <div class="product-img-wrap">
+          <img src="img/fs-06.png" alt="Seater Gray Sofa"/>
+        </div>
+        <div class="product-info">
+          <div class="product-name">Seater Gray Sofa</div>
+          <div class="product-price">USD 66.00</div>
+          <div class="stars">
+            <span class="star empty">☆</span><span class="star empty">☆</span>
+            <span class="star empty">☆</span><span class="star empty">☆</span>
+            <span class="star empty">☆</span>
+          </div>
+        </div>
+        <div class="product-actions">
+          <button class="action-btn" title="Add to Wishlist">♡</button>
+          <button class="action-btn" title="Add to Cart">⊕</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+
+
+<section class="recent-section container-xl px-4">
+
+  <!-- Header -->
+  <div class="text-center">
+    <span class="section-tag">Read Blog</span>
+    <h2 class="section-title">Recent Blog</h2>
+  </div>
+
+  <!-- Cards row -->
+  <div class="row g-4">
+
+    <!-- Card 2 -->
+    <div class="col-12 col-md-6">
+      <div class="blog-card">
+        <div class="blog-content">
+          <div>
+            <span class="blog-tag">Sofa Design</span>
+            <div class="blog-meta">
+              <span>By Alex Manie</span>
+              <span>07 Jan, 2024</span>
+            </div>
+            <h3 class="blog-title">Eworkstation<br>Arrangement That's</h3>
+          </div>
+          <a href="#" class="arrow-btn" aria-label="Read more">›</a>
+        </div>
+        <div class="blog-img-wrap">
+          <img
+            src="img/blog-image1.jpg"
+            alt="Sofa Design"
+          />
+        </div>
+      </div>
+    </div>
+
+    <!-- Card 2 -->
+    <div class="col-12 col-md-6">
+      <div class="blog-card">
+        <div class="blog-content">
+          <div>
+            <span class="blog-tag">Sofa Design</span>
+            <div class="blog-meta">
+              <span>By Alex Manie</span>
+              <span>07 Jan, 2024</span>
+            </div>
+            <h3 class="blog-title">Eworkstation<br>Arrangement That's</h3>
+          </div>
+          <a href="#" class="arrow-btn" aria-label="Read more">›</a>
+        </div>
+        <div class="blog-img-wrap">
+          <img
+            src="img/blog-image2.jpg"
+            alt="Sofa Design"
+          />
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+
+<section class="exclusive-section container-xl px-4">
+  <div class="row g-4">
+
+    <!-- Panel 1: Exclusive Offers -->
+    <div class="col-12 col-md-4">
+      <div class="promo-panel panel-blue">
+        <div class="panel-body">
+          <h3 class="panel-title">Exclusive offers for you</h3>
+          <p class="panel-desc">Get weekly deals, valuable health information and more.</p>
+        </div>
+        <a href="#" class="btn-cta">
+          Sign Up <span class="chevron">›</span>
+        </a>
+      </div>
+    </div>
+
+    <!-- Panel 2: Join Community -->
+    <div class="col-12 col-md-4">
+      <div class="promo-panel panel-yellow">
+        <div class="panel-body">
+          <h3 class="panel-title">Join Our Community</h3>
+          <p class="panel-desc">Get weekly deals, valuable health information and more.</p>
+        </div>
+        <a href="#" class="btn-cta">
+          Join Free Now <span class="chevron">›</span>
+        </a>
+      </div>
+    </div>
+
+    <!-- Panel 3: Free App -->
+    <div class="col-12 col-md-4">
+      <div class="promo-panel panel-pink">
+        <div class="panel-body">
+          <h3 class="panel-title">Get our FREE app Now!</h3>
+          <p class="panel-desc">Get weekly deals, valuable health information and more.</p>
+        </div>
+        <div class="app-badges">
+          <!-- Google Play -->
+          <a href="#" class="badge-btn" aria-label="Get it on Google Play">
+            <span class="badge-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M3.18 1.4A1.5 1.5 0 001 2.73v18.54a1.5 1.5 0 002.18 1.33l16.5-9.27a1.5 1.5 0 000-2.66L3.18 1.4z" fill="url(#gp1)"/>
+                <defs>
+                  <linearGradient id="gp1" x1="1" y1="12" x2="20" y2="12" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#00C3FF"/>
+                    <stop offset="33%" stop-color="#00E676"/>
+                    <stop offset="66%" stop-color="#FFEB3B"/>
+                    <stop offset="100%" stop-color="#FF5252"/>
+                  </linearGradient>
+                </defs>
+              </svg>
+            </span>
+            <span class="badge-text">
+              <span class="sub">Get it on</span>
+              <span class="main">Google Play</span>
+            </span>
+          </a>
+
+          <!-- App Store -->
+          <a href="#" class="badge-btn" aria-label="Download on the App Store">
+            <span class="badge-icon" style="font-size:20px;"> </span>
+            <span class="badge-text">
+              <span class="sub">Download on the</span>
+              <span class="main">App Store</span>
+            </span>
+          </a>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+
+<section class="awards-section py-5">
+    <div class="container">
+        <div class="row justify-content-center align-items-center g-4">
+
+            <div class="col-6 col-md-4 col-lg">
+                <div class="award-item">
+                    <img src="img/brand-01.png" alt="">
+                </div>
+            </div>
+
+            <div class="col-6 col-md-4 col-lg">
+                <div class="award-item">
+                    <img src="img/brand-02.png" alt="">
+                </div>
+            </div>
+
+            <div class="col-6 col-md-4 col-lg">
+                <div class="award-item">
+                    <img src="img/brand-03.png" alt="">
+                </div>
+            </div>
+
+            <div class="col-6 col-md-4 col-lg">
+                <div class="award-item">
+                    <img src="img/brand-04.png" alt="">
+                </div>
+            </div>
+
+            <div class="col-6 col-md-4 col-lg">
+                <div class="award-item">
+                    <img src="img/brand-05.png" alt="">
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+
+
+
+
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="script.js"></script>
+
+
+</body>
+</html>
